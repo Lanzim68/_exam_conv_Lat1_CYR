@@ -5,21 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конвертер ответов ПМ.01</title>
   <link rel="stylesheet" href="converter.css">
+  <!-- pdf.js для извлечения текста из PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Конвертер «кракозябр» → русский текст</h1>
+    <h1>Конвертер ответов ПМ.01</h1>
     <p class="hint">
-      Вставьте текст из PDF (или скопируйте содержимое страницы) и нажмите «Конвертировать».
-      Поддерживаются два режима: <b>WinAnsi → UTF-8</b> (типичный случай jsPDF) и <b>ручная карта символов</b>.
+      Перетащите PDF-файл в зону ниже (или выберите файл) — текст извлечётся автоматически
+      и будет декодирован из «кракозябр» в русский.
     </p>
   </header>
 
+  <!-- Зона drag-and-drop -->
   <section class="panel">
-    <label for="input">Исходный текст (из PDF)</label>
-    <textarea id="input" rows="10" placeholder="Вставьте сюда текст из PDF..."></textarea>
+    <div id="dropZone" class="drop-zone">
+      <p class="drop-text">Перетащите PDF сюда</p>
+      <p class="drop-sub">или</p>
+      <label class="file-btn">
+        Выбрать файл
+        <input type="file" id="fileInput" accept="application/pdf" hidden>
+      </label>
+      <p id="fileName" class="file-name"></p>
+    </div>
+  </section>
 
+  <!-- Режим декодирования -->
+  <section class="panel">
     <div class="controls">
       <label class="radio">
         <input type="radio" name="mode" value="winansi" checked>
@@ -27,7 +40,7 @@
       </label>
       <label class="radio">
         <input type="radio" name="mode" value="manual">
-        Режим 2: ручная карта (для «-:70<5=» и т.п.)
+        Режим 2: ручная карта
       </label>
       <button id="convertBtn">Конвертировать</button>
       <button id="clearBtn" class="secondary">Очистить</button>
@@ -35,6 +48,7 @@
     </div>
   </section>
 
+  <!-- Результат -->
   <section class="panel">
     <label for="output">Результат</label>
     <textarea id="output" rows="14" readonly></textarea>
