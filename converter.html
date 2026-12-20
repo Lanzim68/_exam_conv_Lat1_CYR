@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конвертер ответов ПМ.01</title>
+  <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Конвертер «кракозябр» → русский текст</h1>
+    <p class="hint">
+      Вставьте текст из PDF (или скопируйте содержимое страницы) и нажмите «Конвертировать».
+      Поддерживаются два режима: <b>WinAnsi → UTF-8</b> (типичный случай jsPDF) и <b>ручная карта символов</b>.
+    </p>
+  </header>
+
+  <section class="panel">
+    <label for="input">Исходный текст (из PDF)</label>
+    <textarea id="input" rows="10" placeholder="Вставьте сюда текст из PDF..."></textarea>
+
+    <div class="controls">
+      <label class="radio">
+        <input type="radio" name="mode" value="winansi" checked>
+        Режим 1: WinAnsi/Latin-1 → UTF-8
+      </label>
+      <label class="radio">
+        <input type="radio" name="mode" value="manual">
+        Режим 2: ручная карта (для «-:70<5=» и т.п.)
+      </label>
+      <button id="convertBtn">Конвертировать</button>
+      <button id="clearBtn" class="secondary">Очистить</button>
+      <button id="copyBtn" class="secondary">Копировать результат</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label for="output">Результат</label>
+    <textarea id="output" rows="14" readonly></textarea>
+    <p id="status" class="status"></p>
+  </section>
+</div>
+<script src="converter.js"></script>
+</body>
+</html>
