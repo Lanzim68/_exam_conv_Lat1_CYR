@@ -101,3 +101,53 @@ button.secondary:hover { background: #d1d5db; }
 }
 
 .status.error { color: #dc2626; }
+
+//Option Drag & Drop
+.drop-zone {
+  border: 2px dashed #9ca3af;
+  border-radius: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  background: #fafafa;
+  transition: background .15s, border-color .15s;
+  cursor: pointer;
+}
+
+.drop-zone.dragover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.drop-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #374151;
+}
+
+.drop-sub {
+  margin: 0 0 12px;
+  color: #6b7280;
+  font-size: .9rem;
+}
+
+.file-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.file-btn:hover { background: #1d4ed8; }
+
+.file-name {
+  margin: 12px 0 0;
+  font-size: .9rem;
+  color: #059669;
+  word-break: break-all;
+}
